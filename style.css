@@ -1,0 +1,233 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #a0d8ef, #ffffff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BALLOON BACKGROUND */
+.balloons {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  background: #feca57;
+  border-radius: 50% 50% 50% 50%;
+  animation: floatUp 10s linear infinite;
+  opacity: 0.9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.balloon-number {
+  z-index: 2;
+}
+
+.balloon::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background: #555;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* CAKE */
+.cake {
+  position: relative;
+  margin-top: 40px;
+  animation: floatCake 3s ease-in-out infinite;
+}
+
+@keyframes floatCake {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.cake-base {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.layer {
+  width: 220px;
+  height: 60px;
+  border-radius: 15px;
+  margin-bottom: 5px;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.layer1 { background: #ffb6b9; }
+.layer2 { background: #fcd5ce; }
+.layer3 { background: #fff1e6; }
+
+.candle-wrapper {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  top: -70px;
+  width: 100%;
+}
+
+.candle {
+  width: 30px;
+  height: 70px;
+  background: #ffffff;
+  border-radius: 8px;
+  margin: 0 10px;
+  position: relative;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #444;
+}
+
+.flame {
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(circle, #ffcc00, #ff6600);
+  border-radius: 50% 50% 40% 40%;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: flicker 0.2s infinite;
+}
+
+@keyframes flicker {
+  0% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.2); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+/* ENVELOPE */
+.envelope {
+  margin-top: 60px;
+  width: 200px;
+  height: 120px;
+  position: relative;
+  cursor: pointer;
+  transform: scale(1);
+  transition: transform 0.3s;
+  perspective: 800px;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+.envelope-top {
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-bottom: 60px solid #e0c097;
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  transition: transform 0.6s ease;
+  transform-origin: top;
+}
+
+.envelope.open .envelope-top {
+  transform: rotateX(180deg);
+}
+
+.envelope-body {
+  width: 200px;
+  height: 100px;
+  background: #f2d2a9;
+  position: absolute;
+  top: 20px;
+  z-index: 1;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.envelope-body .paper {
+  width: 180px;
+  height: 100px;
+  background: #fff;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 5px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  transition: top 1s ease;
+  z-index: -1;
+}
+
+.envelope.open .paper {
+  top: -80px;
+}
+
+.envelope-text {
+  position: absolute;
+  bottom: -25px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: #444;
+}
+
+/* LETTER */
+.letter {
+  width: 80%;
+  max-width: 600px;
+  margin-top: 40px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  display: none;
+  white-space: pre-line;
+  font-size: 16px;
+  line-height: 1.6;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.letter.show {
+  display: block;
+  opacity: 1;
+}
